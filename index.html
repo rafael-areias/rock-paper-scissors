@@ -35,7 +35,7 @@
         function playRound(humanChoice, computerChoice) {
 
             if (humanChoice === null) {
-                return alert('Pick only: Rock, Paper or Scissors')
+                return console.log('Pick only: Rock, Paper or Scissors')
             }
             
             humanChoice = humanChoice.toLowerCase()
@@ -43,14 +43,14 @@
             if (
                 (humanChoice === computerChoice)
             ) {
-                return alert('Draw')
+                return console.log('Draw')
             } else if (
                 (humanChoice === 'rock' && computerChoice === 'paper') || 
                 (humanChoice === 'paper' && computerChoice === 'scissors') ||
                 (humanChoice === 'scissors' && computerChoice === 'rock')
             ) {
                 computerScore++
-                return alert('You lost!')
+                return console.log('You lost!')
                 
             } else if (
                 (humanChoice === 'rock' && computerChoice === 'scissors') || 
@@ -58,9 +58,9 @@
                 (humanChoice === 'scissors' && computerChoice === 'paper')        
             ) {
                 humanScore++
-                return alert('You won!')
+                return console.log('You won!')
             } else {
-                return alert('Pick only: Rock, Paper or Scissors')
+                return console.log('Pick only: Rock, Paper or Scissors')
             }
         }
 
@@ -72,6 +72,13 @@
 
         console.log(humanScore)
         console.log(computerScore)
+        if (humanScore > computerScore) {
+            return console.log('You won!')
+        } else if (humanScore < computerScore) {
+            return console.log('You Lost!')
+        } else {
+            return console.log("It's a draw!")
+        }
     }
 
     playGame()
