@@ -8,20 +8,76 @@
 <body>
 
   <script>
-    // Your JavaScript goes here!
-    let answer = parseInt(prompt("Please enter the number you would like to FizzBuzz up to: "));
 
-    for (let i = 1; i <= answer; i++) {
-        if (i % 3 === 0 && i % 5 ===0 )  {
-            console.log("BuzzFizz");
-        } else if (i % 5 === 0) {
-            console.log("Buzz");
-        } else if (i % 3 === 0) {
-            console.log("Fizz")
-        } else {
-            console.log(i);
+
+    function getComputerChoice() {
+        const number = Math.floor(Math.random() * 3);
+        if (number === 0) {
+            return "rock"
+        } else if (number === 1) {
+            return "paper"
+        } else if (number === 2) {
+            return "scissors"
         }
     }
+
+
+    function getHumanChoice() {
+        return prompt("Rock, Paper, Scissors: ");
+    }
+
+
+    function playGame() {
+        let humanScore = 0
+        let computerScore = 0
+
+
+        function playRound(humanChoice, computerChoice) {
+
+            if (humanChoice === null) {
+                return alert('Pick only: Rock, Paper or Scissors')
+            }
+            
+            humanChoice = humanChoice.toLowerCase()
+
+            if (
+                (humanChoice === computerChoice)
+            ) {
+                return alert('Draw')
+            } else if (
+                (humanChoice === 'rock' && computerChoice === 'paper') || 
+                (humanChoice === 'paper' && computerChoice === 'scissors') ||
+                (humanChoice === 'scissors' && computerChoice === 'rock')
+            ) {
+                computerScore++
+                return alert('You lost!')
+                
+            } else if (
+                (humanChoice === 'rock' && computerChoice === 'scissors') || 
+                (humanChoice === 'paper' && computerChoice === 'rock') ||
+                (humanChoice === 'scissors' && computerChoice === 'paper')        
+            ) {
+                humanScore++
+                return alert('You won!')
+            } else {
+                return alert('Pick only: Rock, Paper or Scissors')
+            }
+        }
+
+        playRound(getHumanChoice(), getComputerChoice())
+        playRound(getHumanChoice(), getComputerChoice())
+        playRound(getHumanChoice(), getComputerChoice())
+        playRound(getHumanChoice(), getComputerChoice())
+        playRound(getHumanChoice(), getComputerChoice())
+
+        console.log(humanScore)
+        console.log(computerScore)
+    }
+
+    playGame()
+
+
+
   </script>
 
 </body>
