@@ -9,16 +9,10 @@
 
   <script>
 
-
-    function getComputerChoice() {
-        const number = Math.floor(Math.random() * 3);
-        if (number === 0) {
-            return "rock"
-        } else if (number === 1) {
-            return "paper"
-        } else if (number === 2) {
-            return "scissors"
-        }
+    function getComputerChoice() {	
+	const choices = ["rock", "paper", "scissors"];
+        const number = Math.floor(Math.random() * choices.length);
+	return choices[number];
     }
 
 
@@ -31,8 +25,12 @@
         let humanScore = 0
         let computerScore = 0
 
-
-        function playRound(humanChoice, computerChoice) {
+	function playRound(humanChoice, computerChoice) {
+	    const beats = {
+		    rock: "scissors",
+		    paper: "rock",
+		    scissors: "paper"
+	    }
 
             if (humanChoice === null) {
                 return console.log('Pick only: Rock, Paper or Scissors')
@@ -44,31 +42,16 @@
                 (humanChoice === computerChoice)
             ) {
                 return console.log('Draw')
-            } else if (
-                (humanChoice === 'rock' && computerChoice === 'paper') || 
-                (humanChoice === 'paper' && computerChoice === 'scissors') ||
-                (humanChoice === 'scissors' && computerChoice === 'rock')
-            ) {
+            } else if (beats[humanChoice] !== computerChoice) {
                 computerScore++
-                return console.log('You lost!')
-                
-            } else if (
-                (humanChoice === 'rock' && computerChoice === 'scissors') || 
-                (humanChoice === 'paper' && computerChoice === 'rock') ||
-                (humanChoice === 'scissors' && computerChoice === 'paper')        
-            ) {
+                return console.log('You lost!') 
+            } else if (beats[humanChoice] === computerChoice) {
                 humanScore++
                 return console.log('You won!')
             } else {
                 return console.log('Pick only: Rock, Paper or Scissors')
             }
         }
-
-        playRound(getHumanChoice(), getComputerChoice())
-        playRound(getHumanChoice(), getComputerChoice())
-        playRound(getHumanChoice(), getComputerChoice())
-        playRound(getHumanChoice(), getComputerChoice())
-        playRound(getHumanChoice(), getComputerChoice())
 
         console.log(humanScore)
         console.log(computerScore)
@@ -82,8 +65,6 @@
     }
 
     playGame()
-
-
 
   </script>
 
