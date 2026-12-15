@@ -28,7 +28,6 @@
 
 
 	function playRound(humanChoice, computerChoice) {
-        let result = "";
 	    const beats = {
 		    rock: "scissors",
 		    paper: "rock",
@@ -44,16 +43,11 @@
             if (
                 (humanChoice === computerChoice)
             ) {
-                roundWinner = "tie";
-                return result = 'Draw';
+                return roundWinner = "It's a tie";
             } else if (beats[humanChoice] !== computerChoice) {
-                roundWinner = "computer";
-                return result = 'You lost!';
+                return roundWinner = 'You lost!';
             } else if (beats[humanChoice] === computerChoice) {
-                roundWinner = "player";
-                return result = 'You won!';
-            } else {
-                return console.log('Pick only: Rock, Paper or Scissors')
+                return roundWinner = 'You won!';
             }
     }    
 
@@ -71,24 +65,25 @@
     const game = document.querySelector("#buttons");
     game.addEventListener('click', (event) => {
         let target = event.target;
+        let playerChoice;
+        let computerChoice = getComputerChoice();
 
         switch(target.id) {
             case 'rock':
-                const result = playRound('rock',getComputerChoice())
-                if(result === "Draw") console.log("It's a draw!")
-                if(result === "You won!") humanScore++;
-                if(result === "You lost!") computerScore++;
-                console.log(result)
+                playerChoice = "rock";
                 break;
             case 'paper':
-                playRound('paper', getComputerChoice());
+                playerChoice = "paper";
                 break;
             case 'scissor':
-                playRound('scissors', getComputerChoice());
+                playerChoice = "scissor";
                 break;
         }
+        roundWinner = playRound(playerChoice, computerChoice);
+        if(roundWinner === "You won!") humanScore++;
+        if(roundWinner === "You lost!") computerScore++;
+        displayOutcome.textContent = `${roundWinner}`;
         displayResult.textContent = `Player - ${humanScore}; Machine - ${computerScore}`;
-        
     })
 
 
