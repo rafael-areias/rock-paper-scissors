@@ -7,6 +7,11 @@
 </head>
 <body>
 
+    <div id="buttons">
+        <button id="rock">Rock</button>
+        <button id="paper">Paper</button>
+        <button id="scissor">Scissor</button>
+    </div>
   <script>
 
     function getComputerChoice() {	
@@ -21,11 +26,9 @@
     }
 
 
-    function playGame() {
+	function playRound(humanChoice, computerChoice) {
         let humanScore = 0
         let computerScore = 0
-
-	function playRound(humanChoice, computerChoice) {
 	    const beats = {
 		    rock: "scissors",
 		    paper: "rock",
@@ -51,20 +54,25 @@
             } else {
                 return console.log('Pick only: Rock, Paper or Scissors')
             }
-        }
-
-        console.log(humanScore)
-        console.log(computerScore)
-        if (humanScore > computerScore) {
-            return console.log('You won!')
-        } else if (humanScore < computerScore) {
-            return console.log('You Lost!')
-        } else {
-            return console.log("It's a draw!")
-        }
     }
 
-    playGame()
+
+    let game = document.querySelector("#buttons");
+    game.addEventListener('click', (event) => {
+        let target = event.target;
+
+        switch(target.id) {
+            case 'rock':
+                playRound('rock',getComputerChoice());
+                break;
+            case 'paper':
+                playRound('paper', getComputerChoice());
+                break;
+            case 'scissor':
+                playRound('scissors', getComputerChoice());
+                break;
+        }
+    })
 
   </script>
 
