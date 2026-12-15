@@ -14,6 +14,12 @@
     </div>
   <script>
 
+    // Game code
+
+    let humanScore = 0;
+    let computerScore = 0;
+    let roundWinner = "";
+
     function getComputerChoice() {	
 	const choices = ["rock", "paper", "scissors"];
         const number = Math.floor(Math.random() * choices.length);
@@ -21,14 +27,8 @@
     }
 
 
-    function getHumanChoice() {
-        return prompt("Rock, Paper, Scissors: ");
-    }
-
-
 	function playRound(humanChoice, computerChoice) {
-        let humanScore = 0
-        let computerScore = 0
+        let result = "";
 	    const beats = {
 		    rock: "scissors",
 		    paper: "rock",
@@ -44,26 +44,41 @@
             if (
                 (humanChoice === computerChoice)
             ) {
-                return console.log('Draw')
+                roundWinner = "tie";
+                return result = 'Draw';
             } else if (beats[humanChoice] !== computerChoice) {
-                computerScore++
-                return console.log('You lost!') 
+                roundWinner = "computer";
+                return result = 'You lost!';
             } else if (beats[humanChoice] === computerChoice) {
-                humanScore++
-                return console.log('You won!')
+                roundWinner = "player";
+                return result = 'You won!';
             } else {
                 return console.log('Pick only: Rock, Paper or Scissors')
             }
-    }
+    }    
 
+    // UI
 
-    let game = document.querySelector("#buttons");
+    const display = document.createElement('div');
+    const displayOutcome = document.createElement('h2');
+    displayOutcome.textContent = `First to score 5 points wins!`;
+    const displayResult = document.createElement('h3');
+    displayResult.textContent = `Player - ${humanScore}; Machine - ${computerScore}`;
+    displayResult.style.margin = "4px";
+    display.appendChild(displayOutcome);
+    display.appendChild(displayResult);
+
+    const game = document.querySelector("#buttons");
     game.addEventListener('click', (event) => {
         let target = event.target;
 
         switch(target.id) {
             case 'rock':
-                playRound('rock',getComputerChoice());
+                const result = playRound('rock',getComputerChoice())
+                if(result === "Draw") console.log("It's a draw!")
+                if(result === "You won!") humanScore++;
+                if(result === "You lost!") computerScore++;
+                console.log(result)
                 break;
             case 'paper':
                 playRound('paper', getComputerChoice());
@@ -72,7 +87,12 @@
                 playRound('scissors', getComputerChoice());
                 break;
         }
+        displayResult.textContent = `Player - ${humanScore}; Machine - ${computerScore}`;
+        
     })
+
+
+    game.appendChild(display);
 
   </script>
 
