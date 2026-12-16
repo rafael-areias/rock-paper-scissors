@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Document</title>
+  <title>Rock-Paper-Scissor</title>
 </head>
 <body>
 
@@ -19,9 +19,10 @@
     let humanScore = 0;
     let computerScore = 0;
     let roundWinner = "";
+    let isGameOver = false;
 
     function getComputerChoice() {	
-	const choices = ["rock", "paper", "scissors"];
+	const choices = ["rock", "paper", "scissor"];
         const number = Math.floor(Math.random() * choices.length);
 	return choices[number];
     }
@@ -29,17 +30,10 @@
 
 	function playRound(humanChoice, computerChoice) {
 	    const beats = {
-		    rock: "scissors",
+		    rock: "scissor",
 		    paper: "rock",
-		    scissors: "paper"
+		    scissor: "paper"
 	    }
-
-            if (humanChoice === null) {
-                return console.log('Pick only: Rock, Paper or Scissors')
-            }
-            
-            humanChoice = humanChoice.toLowerCase()
-
             if (
                 (humanChoice === computerChoice)
             ) {
@@ -59,14 +53,23 @@
     const displayResult = document.createElement('h3');
     displayResult.textContent = `Player - ${humanScore}; Machine - ${computerScore}`;
     displayResult.style.margin = "4px";
+    const gameOverMessage = document.createElement('h3');
+    const buttons = document.querySelectorAll('button');
+
     display.appendChild(displayOutcome);
     display.appendChild(displayResult);
+    display.appendChild(gameOverMessage);
+
 
     const game = document.querySelector("#buttons");
     game.addEventListener('click', (event) => {
+        if (isGameOver === true) {
+            return;
+        }
         let target = event.target;
         let playerChoice;
         let computerChoice = getComputerChoice();
+
 
         switch(target.id) {
             case 'rock':
@@ -79,11 +82,27 @@
                 playerChoice = "scissor";
                 break;
         }
+        if (playerChoice === null || playerChoice === undefined) return;
         roundWinner = playRound(playerChoice, computerChoice);
-        if(roundWinner === "You won!") humanScore++;
-        if(roundWinner === "You lost!") computerScore++;
+        if(roundWinner === "You won!") {
+            humanScore++;
+            if (humanScore >= 5) isGameOver = true;
+        }
+        if(roundWinner === "You lost!") {
+            computerScore++;
+            if (computerScore >= 5) isGameOver = true;
+        }
+
+        if (humanScore >= 5 || computerScore >=5){
+        buttons.forEach((button) => {
+                    button.style.color = "grey";
+                })
+        }
+        
         displayOutcome.textContent = `${roundWinner}`;
         displayResult.textContent = `Player - ${humanScore}; Machine - ${computerScore}`;
+        if (humanScore >= 5) gameOverMessage.textContent = "You won the game! To play again refresh the page!";
+        if (computerScore >= 5) gameOverMessage.textContent = "You lost the game! To play again refresh the page!";
     })
 
 
